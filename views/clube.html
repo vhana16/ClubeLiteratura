@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#37283a">
+    <title>Portais &amp; Páginas | Doki Literaturas
+    </title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo" href="home.php">Doki 
+          <span>Literaturas
+          </span>
+        </a>
+        <nav class="primary-nav" aria-label="Navegação principal">
+          <a href="home.php">Catálogo
+          </a>
+          <a href="avaliacao.php">Avaliações</a>
+          <a href="clubes.html">Clubes
+          </a>
+          <a href="perfil.html">Meu perfil
+          </a>
+          <a class="header-cta" href="cadastro.php">Participar
+          </a>
+          <a href="forum.php">Fórum
+          </a>
+          <a href="reunioes.html">Agenda
+          </a>
+        </nav>
+      </div>
+    </header>
+  <main class="page-container" data-club-page>
+  <div class="page-heading">
+    <p class="eyebrow" data-club-theme>Carregando tema...</p>
+    <h1 class="page-title" data-club-title>Carregando clube...</h1>
+    <p class="page-lead" data-club-desc></p>
+    <p><strong data-members>0 participantes</strong></p>
+    <div class="form-actions">
+      <a class="button" href="cronograma.html">Ver metas semanais</a>
+      <a class="button button-outline" href="clubes.html">Voltar aos clubes</a>
+      <!-- RN01: Só aparece para o administrador do clube via app.js -->
+      <button class="button button-outline" data-delete hidden style="border-color: #a33; color: #a33;">Apagar clube</button>
+    </div>
+  </div>
+
+  <div class="panel-grid panel-grid-wide">
+    <!-- Coluna 1: Votação e Sugestão de Livros (RF03) -->
+    <section class="panel">
+      <h2>Escolha da próxima leitura</h2>
+      <p>Vote no livro que o grupo vai ler ou sugira uma nova obra.</p>
+      
+      <form data-vote class="vote-list" style="margin-bottom: 1.5rem;">
+        <div data-suggestions class="stack"></div>
+        <button class="button button-small" type="submit" style="margin-top: 1rem;">Registrar voto</button>
+      </form>
+
+      <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #ddd;">
+
+      <form data-suggest class="stack">
+        <h3>Sugerir livro</h3>
+        <div class="form-field">
+          <label for="sugTitle">Título do livro</label>
+          <input id="sugTitle" name="title" placeholder="Ex.: O Hobbit" required>
+        </div>
+        <div class="form-field">
+          <label for="sugAuthor">Autor</label>
+          <input id="sugAuthor" name="author" placeholder="Ex.: J. R. R. Tolkien">
+        </div>
+        <div class="form-field">
+          <label for="sugSynopsis">Sinopse</label>
+          <textarea id="sugSynopsis" name="synopsis" rows="2" placeholder="Breve resumo da obra"></textarea>
+        </div>
+        <button class="button button-small" type="submit">Enviar sugestão</button>
+      </form>
+    </section>
+
+    <!-- Coluna 2: Cronograma e Metas Semanais (RF04 + RN01) -->
+    <section class="panel">
+      <h2>Metas semanais</h2>
+      <p>Acompanhe o ritmo de leitura definido pela administração.</p>
+      
+      <div data-goal-list class="week-list" style="margin-bottom: 1.5rem;"></div>
+
+      <!-- RN01: Painel oculto por padrão; o app.js libera apenas para o admin do clube -->
+      <div data-goal-panel hidden style="padding-top: 1rem; border-top: 1px solid #ddd;">
+        <h3>Adicionar nova meta (Admin)</h3>
+        <form data-goal-form class="stack">
+          <div class="form-field">
+            <label for="goalWeek">Semana / Etapa</label>
+            <input id="goalWeek" name="week" placeholder="Ex.: Semana 1 — O começo" required>
+          </div>
+          <div class="form-field">
+            <label for="goalChapters">Capítulos ou páginas</label>
+            <input id="goalChapters" name="chapters" placeholder="Ex.: Capítulos 1 ao 5" required>
+          </div>
+          <div class="form-field">
+            <label for="goalDate">Prazo / Status</label>
+            <input id="goalDate" name="date" placeholder="Ex.: Até sexta-feira">
+          </div>
+          <button class="button button-small" type="submit">Salvar meta</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="logo" href="home.php">Doki 
+          <span>Literaturas
+          </span>
+        </a>
+        <nav class="footer-links">
+          <a href="home.php">Catálogo
+          </a>
+          <a href="clubes.html">Clubes de leitura
+          </a>
+          <a href="privacidade.html">Privacidade
+          </a>
+        </nav>
+        <span>Projeto acadêmico · Clube de leitura compartilhada
+        </span>
+      </div>
+    </footer>
+    <script src="app.js">
+    </script>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#37283a">
+  <title>Agenda do clube | Doki Literaturas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="home.php">Doki <span>Literaturas</span></a>
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <a href="home.php">Catálogo</a>
+        <a href="avaliacao.php">Avaliações</a>
+        <a href="clubes.html">Clubes</a>
+        <a href="perfil.html">Meu perfil</a>
+        <a class="header-cta" href="cadastro.php">Participar</a>
+        <a href="forum.php">Fórum</a>
+        <a href="reunioes.html" aria-current="page">Agenda</a>
+      </nav>
+    </div>
+  </header>
+
+ <main class="page-container meetings-page">
+  <section class="meetings-intro">
+    <p class="eyebrow">Leitura em grupo (RF06)</p>
+    <h1>Agenda de Encontros</h1>
+    <p>Selecione um clube para ver os próximos encontros marcados e adicionar ao seu calendário.</p>
+    
+    <div class="form-field" style="max-width: 400px; margin-top: 1rem;">
+      <label for="select-clube">Escolha o clube:</label>
+      <select id="select-clube"></select>
+    </div>
+  </section>
+
+  <!-- Formulário visível apenas para o administrador do clube selecionado (RN01) -->
+  <section id="painel-agendar" class="panel" hidden style="margin-bottom: 2rem;">
+    <h2>Agendar novo encontro (Admin)</h2>
+    <form id="form-reuniao" class="stack">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="titulo">Assunto / Título</label>
+          <input id="titulo" name="titulo" placeholder="Ex.: Discussão inicial" required>
+        </div>
+        <div class="form-field">
+          <label for="capitulos">Trecho / Capítulos</label>
+          <input id="capitulos" name="capitulos" placeholder="Ex.: Capítulos 1–3" required>
+        </div>
+        <div class="form-field">
+          <label for="data_encontro">Data</label>
+          <input type="date" id="data_encontro" name="data_encontro" required>
+        </div>
+        <div class="form-field">
+          <label for="horario">Horário</label>
+          <input type="time" id="horario" name="horario" required>
+        </div>
+        <div class="form-field form-field-full">
+          <label for="descricao">Detalhes / Link da chamada</label>
+          <textarea id="descricao" name="descricao" rows="2" placeholder="Ex.: Encontro via Google Meet para comentar os primeiros capítulos."></textarea>
+        </div>
+      </div>
+      <button class="button" type="submit">Salvar encontro</button>
+    </form>
+  </section>
+
+  <section id="lista-reunioes" class="meeting-list"></section>
+</main>
+
+<script>
+  const API_AGENDA = "../controller/AgendarController.php?action=";
+  const selectClube = document.getElementById("select-clube");
+  const painelAgendar = document.getElementById("painel-agendar");
+  const listaReunioes = document.getElementById("lista-reunioes");
+
+  async function iniciarAgenda() {
+    // Carrega os clubes existentes usando a sessão da api.php
+    const res = await fetch("../api.php?action=session");
+    const { clubs } = await res.json();
+
+    if (!clubs.length) {
+      listaReunioes.innerHTML = '<div class="notice">Nenhum clube cadastrado ainda.</div>';
+      return;
+    }
+
+    selectClube.innerHTML = clubs.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+    carregarReunioes();
+  }
+
+  async function carregarReunioes() {
+    const idClube = selectClube.value;
+    const res = await fetch(API_AGENDA + "listar&id_clube=" + idClube);
+    const data = await res.json();
+
+    // RN01: Mostra o formulário só se o usuário logado for admin deste clube
+    painelAgendar.hidden = !data.ehAdmin;
+
+    if (!data.reunioes.length) {
+      listaReunioes.innerHTML = '<div class="notice">Nenhuma reunião agendada para este clube ainda.</div>';
+      return;
+    }
+
+    listaReunioes.innerHTML = data.reunioes.map(r => {
+      const textoAgenda = encodeURIComponent(`${r.nome_clubes} - ${r.titulo} (${r.capitulos})`);
+      const detalhesAgenda = encodeURIComponent(`${r.descricao || ''} | Horário: ${r.horario}`);
+      const linkGoogle = `https://google.com{textoAgenda}&details=${detalhesAgenda}`;
+
+      return `
+        <article class="meeting-card">
+          <div class="meeting-week">${r.data_encontro} às ${r.horario.slice(0,5)} <span>${r.capitulos}</span></div>
+          <div class="meeting-details">
+            <h2>${r.titulo}</h2>
+            <p>${r.descricao || 'Encontro de discussão do clube.'}</p>
+          </div>
+          <a class="button button-outline" target="_blank" rel="noopener" href="${linkGoogle}">Criar no calendário</a>
+        </article>
+      `;
+    }).join("");
+  }
+
+  selectClube.addEventListener("change", carregarReunioes);
+
+  document.getElementById("form-reuniao").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const res = await fetch(API_AGENDA + "criar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id_clube: selectClube.value,
+        titulo: form.titulo.value,
+        capitulos: form.capitulos.value,
+        data_encontro: form.data_encontro.value,
+        horario: form.horario.value,
+        descricao: form.descricao.value
+      })
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      alert(result.error || "Erro ao agendar.");
+      return;
+    }
+    form.reset();
+    carregarReunioes();
+  });
+
+  iniciarAgenda();
+</script>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="logo" href="home.php">Doki <span>Literaturas</span></a>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="home.php">Catálogo</a>
+        <a href="clubes.html">Clubes</a>
+        <a href="forum.php">Fórum</a>
+      </nav>
+      <span>Projeto acadêmico · Clube de leitura compartilhada</span>
+    </div>
+  </footer>
+</body>
+</html>

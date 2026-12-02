@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#37283a">
+    <title>Criar clube | Doki Literaturas</title><link rel="stylesheet" href="style.css"></head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner"><a class="logo" href="home.php">Doki <span>Literaturas</span></a>
+        <nav class="primary-nav" aria-label="Navegação principal">
+<a href="home.php">Catálogo</a><a href="avaliacao.php">Avaliações</a><a href="clubes.html">Clubes</a><a href="perfil.html">Meu perfil</a><a class="header-cta" href="cadastro.php">Participar</a><a href="forum.php">Fórum</a><a href="reunioes.html">Agenda</a></nav>
+      </div>
+    </header>
+    <main class="page-container">
+      <div class="page-heading">
+        <p class="eyebrow">Comece uma comunidade</p>
+        <h1 class="page-title">Criar um clube</h1>
+        <p class="page-lead">Escolha um tema e convide quem quiser ler com você.</p>
+      </div>
+      <section class="panel">
+        <form class="stack" data-create-club>
+          <div class="form-grid">
+            <div class="form-field"><label for="nomeClube">Nome do clube</label><input id="nomeClube" name="nome" placeholder="Ex.: Páginas de fantasia" required></div>
+            <div class="form-field"><label for="temaClube">Tema principal</label><select id="temaClube" name="tema"><option>Literatura geral</option><option>Cl&aacute;ssicos</option><option>Fantasia</option><option>Fic&ccedil;&atilde;o cient&iacute;fica</option><option>Romance</option><option>Mist&eacute;rio e suspense</option><option>Terror</option><option>Aventura</option><option>Literatura brasileira</option><option>Poesia</option></select></div>
+            <div class="form-field form-field-full"><label for="descricaoClube">Descrição</label><textarea id="descricaoClube" name="descricao" placeholder="Conte que tipo de leitura e convivência o grupo propõe."></textarea>
+              <p class="form-hint">
+              </p>
+            </div>
+            <div class="form-field"><label for="visibilidade">Visibilidade</label><select id="visibilidade" name="visibilidade"><option>Aberto para participantes</option><option>Somente por convite</option></select></div>
+            <div class="form-field"><label for="frequencia">Ritmo de leitura</label><select id="frequencia" name="frequencia"><option>Um livro por mês</option><option>Um livro a cada dois meses</option></select></div>
+          </div>
+          <div class="form-actions"><button class="button" type="submit">Criar clube</button><a class="button button-outline" href="clubes.html">Cancelar</a></div>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner"><a class="logo" href="home.php">Doki <span>Literaturas</span></a>
+        <nav class="footer-links"><a href="home.php">Catálogo</a><a href="clubes.html">Clubes de leitura</a><a href="privacidade.html">Privacidade</a></nav><span>Projeto acadêmico · Clube de leitura compartilhada</span></div>
+    </footer><script src="app.js"></script></body>
+</html>
